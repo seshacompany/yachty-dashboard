@@ -1,4 +1,5 @@
 import { Axios } from "@/lib/axios";
+import { cleanQueryParams } from "@/lib/queryParams";
 import { getAccessToken } from "@/lib/tokenStorage";
 import type {
   CreateStaffPayload,
@@ -18,17 +19,8 @@ const getAuthHeaders = () => {
 export const getStaff = async (
   params: StaffQueryParams = {},
 ): Promise<StaffResponse> => {
-  const cleanParams: Record<string, string | number> = {};
-  if (params.page) cleanParams.page = params.page;
-  if (params.limit) cleanParams.limit = params.limit;
-  if (params.staff_name?.trim())
-    cleanParams.staff_name = params.staff_name.trim();
-  if (params.email?.trim()) cleanParams.email = params.email.trim();
-  if (params.jobTitle?.trim()) cleanParams.jobTitle = params.jobTitle.trim();
-  if (params.status) cleanParams.status = params.status;
-
   const response = await Axios.get<StaffResponse>("/admin/staff", {
-    params: cleanParams,
+    params: cleanQueryParams(params),
     headers: getAuthHeaders(),
   });
   return response.data;

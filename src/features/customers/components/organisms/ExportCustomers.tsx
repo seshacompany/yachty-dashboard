@@ -3,7 +3,7 @@ import { useMutation } from "@tanstack/react-query";
 import { FileInputIcon, Loader2 } from "lucide-react";
 import { toast } from "sonner";
 
-import { exportCustomersPdf } from "../../lib/exportCustomersPdf";
+import { exportCustomersPdf } from "../../services/users.service";
 
 export function ExportCustomers() {
   const { mutate: exportPdf, isPending } = useMutation({

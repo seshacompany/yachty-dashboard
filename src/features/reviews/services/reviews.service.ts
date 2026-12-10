@@ -1,3 +1,5 @@
+import { Axios } from "@/lib/axios";
+import { cleanQueryParams } from "@/lib/queryParams";
 import type {
   ReviewActionResponse,
   ReviewItem,
@@ -5,81 +7,44 @@ import type {
   ReviewsQueryParams,
   UpdateReviewPayload,
 } from "../types";
-import reviewsMockData from "@/data/response/response_platform_reviews.json";
 
 export const getPlatformReviews = async (
-  params: ReviewsQueryParams = {}
+  params: ReviewsQueryParams = {},
 ): Promise<ReviewsData> => {
-  let items = [...reviewsMockData.data.items];
-
-  if (params.search) {
-    const s = params.search.toLowerCase();
-    items = items.filter(
-      (review) =>
-        review.comment?.toLowerCase().includes(s) ||
-        review.reviewer?.firstName?.toLowerCase().includes(s) ||
-        review.reviewer?.lastName?.toLowerCase().includes(s) ||
-        review.reviewer?.email?.toLowerCase().includes(s)
-    );
-  }
-
-  if (params.status) {
-    items = items.filter((review) => review.status === params.status);
-  }
-
-  if (params.isFeatured !== undefined) {
-    items = items.filter((review) => review.isFeatured === params.isFeatured);
-  }
-
-  const page = params.page ?? 1;
-  const limit = params.limit ?? 10;
-  const totalItems = items.length;
-  const totalPages = Math.ceil(totalItems / limit) || 1;
-  const startIndex = (page - 1) * limit;
-  const paginatedItems = items.slice(startIndex, startIndex + limit);
-
-  return {
-    items: paginatedItems as unknown as ReviewItem[],
-    meta: {
-      page,
-      limit,
-      totalItems,
-      totalPages,
-      hasNextPage: page < totalPages,
-      hasPreviousPage: page > 1,
+  const response = await Axios.get<{ data: ReviewsData }>(
+    "/admin/platform-reviews",
+    {
+      params: cleanQueryParams(params),
     },
-  };
+  );
+  return response.data.data;
 };
 
-export const getPlatformReviewById = async (id: string): Promise<ReviewItem> => {
-  const found = reviewsMockData.data.items.find((item) => item.id === id);
-  if (found) {
-    return found as unknown as ReviewItem;
-  }
-  return reviewsMockData.data.items[0] as unknown as ReviewItem;
+export const getPlatformReviewById = async (
+  id: string,
+): Promise<ReviewItem> => {
+  const response = await Axios.get<{ data: ReviewItem }>(
+    `/admin/platform-reviews/${id}`,
+  );
+  return response.data.data;
 };
 
 export const updatePlatformReview = async (
   id: string,
-  payload: UpdateReviewPayload
+  payload: UpdateReviewPayload,
 ): Promise<ReviewActionResponse> => {
-  return {
-    success: true,
-    message: "تم تحديث التقييم بنجاح",
-    data: {
-      id,
-      updatedAt: new Date().toISOString(),
-      ...payload,
-    } as unknown as ReviewItem,
-  };
+  const response = await Axios.patch<ReviewActionResponse>(
+    `/admin/platform-reviews/${id}`,
+    payload,
+  );
+  return response.data;
 };
 
 export const deletePlatformReview = async (
-  id: string
+  id: string,
 ): Promise<ReviewActionResponse> => {
-  return {
-    success: true,
-    message: "تم حذف التقييم بنجاح",
-    data: { id } as unknown as ReviewItem,
-  };
+  const response = await Axios.delete<ReviewActionResponse>(
+    `/admin/platform-reviews/${id}`,
+  );
+  return response.data;
 };

@@ -21,6 +21,10 @@ export type TicketItem = {
   userName: string;
   userEmail: string;
   userPhone: string;
+  name?: string;
+  email?: string;
+  phone?: string;
+  content?: string;
   subject: string;
   category: TicketCategory;
   priority: TicketPriority;
@@ -29,7 +33,7 @@ export type TicketItem = {
   closedAt: string | null;
   createdAt: string;
   updatedAt: string;
-  [key: string]: any;
+  [key: string]: unknown;
 };
 
 // Aliases for compatibility

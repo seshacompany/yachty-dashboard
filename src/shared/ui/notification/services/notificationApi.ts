@@ -1,64 +1,49 @@
+import { Axios } from "@/lib/axios";
+import { cleanQueryParams } from "@/lib/queryParams";
 import type {
   GetNotificationsParams,
-  NotificationItem,
   NotificationMutationResponse,
   NotificationsData,
 } from "../types";
-import notificationsMockData from "@/data/response/response_notifaction.json";
 
 export const notificationApi = {
   getNotifications: async (
-    params: GetNotificationsParams = {}
+    params: GetNotificationsParams = {},
   ): Promise<NotificationsData> => {
-    const items = [...notificationsMockData.data.items];
-    const page = params.page ?? 1;
-    const limit = params.limit ?? 10;
-    const totalItems = items.length;
-    const totalPages = Math.ceil(totalItems / limit) || 1;
-    const startIndex = (page - 1) * limit;
-    const paginatedItems = items.slice(startIndex, startIndex + limit);
-
-    return {
-      items: paginatedItems as unknown as NotificationItem[],
-      unreadCount: items.filter((item) => !item.isRead).length,
-      meta: {
-        page,
-        limit,
-        totalItems,
-        totalPages,
-        hasNextPage: page < totalPages,
-        hasPreviousPage: page > 1,
+    const response = await Axios.get<{ data: NotificationsData }>(
+      "/notifications",
+      {
+        params: cleanQueryParams(params),
       },
-    };
+    );
+    return response.data.data;
   },
 
   readAll: async (): Promise<NotificationMutationResponse> => {
-    return {
-      success: true,
-      message: "تم تحديد جميع الإشعارات كمقروءة",
-    };
+    const response = await Axios.patch<NotificationMutationResponse>(
+      "/notifications/read-all",
+    );
+    return response.data;
   },
 
   clearAll: async (): Promise<NotificationMutationResponse> => {
-    return {
-      success: true,
-      message: "تم حذف جميع الإشعارات",
-    };
+    const response = await Axios.delete<NotificationMutationResponse>(
+      "/notifications",
+    );
+    return response.data;
   },
 
   readOne: async (id: string): Promise<NotificationMutationResponse> => {
-    return {
-      success: true,
-      message: "تم تحديد الإشعار كمقروء",
-      data: { id },
-    };
+    const response = await Axios.patch<NotificationMutationResponse>(
+      `/notifications/${id}/read`,
+    );
+    return response.data;
   },
 
   deleteOne: async (id: string): Promise<NotificationMutationResponse> => {
-    return {
-      success: true,
-      message: "تم حذف الإشعار بنجاح",
-      data: { id },
-    };
+    const response = await Axios.delete<NotificationMutationResponse>(
+      `/notifications/${id}`,
+    );
+    return response.data;
   },
 };

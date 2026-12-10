@@ -1,4 +1,5 @@
 import { Axios } from "@/lib/axios";
+import { cleanQueryParams } from "@/lib/queryParams";
 import { getAccessToken } from "@/lib/tokenStorage";
 import type {
   GetRentalsParams,
@@ -12,21 +13,11 @@ const getAuthHeaders = () => {
   return token ? { Authorization: `Bearer ${token}` } : undefined;
 };
 
-const buildRentalsQueryParams = (params: GetRentalsParams) => {
-  const clean: Record<string, string | number> = {};
-  if (params.page) clean.page = params.page;
-  if (params.limit) clean.limit = params.limit;
-  if (params.brand?.trim()) clean.brand = params.brand.trim();
-  if (params.location?.trim()) clean.location = params.location.trim();
-  if (params.status) clean.status = params.status;
-  return clean;
-};
-
 export const getRentals = async (
   params: GetRentalsParams = {},
 ): Promise<RentalsResponse> => {
   const response = await Axios.get<RentalsResponse>("/admin/rentals", {
-    params: buildRentalsQueryParams(params),
+    params: cleanQueryParams(params),
     headers: getAuthHeaders(),
   });
   return response.data;

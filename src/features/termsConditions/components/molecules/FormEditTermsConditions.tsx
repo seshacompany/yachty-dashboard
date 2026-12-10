@@ -19,7 +19,8 @@ type FormEditTermsConditionsProps = {
 };
 
 export function FormEditTermsConditions({ data, onSuccess }: FormEditTermsConditionsProps) {
-  const { question, answer } = data;
+  const resolvedQuestion = data.question ?? data.title ?? "";
+  const resolvedAnswer = data.answer ?? data.content ?? "";
 
   const {
     register,
@@ -29,8 +30,8 @@ export function FormEditTermsConditions({ data, onSuccess }: FormEditTermsCondit
   } = useForm<UpdateTermsConditionsType>({
     resolver: zodResolver(UpdateTermsConditionsSchema),
     defaultValues: {
-      question,
-      answer,
+      question: resolvedQuestion,
+      answer: resolvedAnswer,
     },
   });
 
@@ -55,7 +56,7 @@ export function FormEditTermsConditions({ data, onSuccess }: FormEditTermsCondit
         <InputField
           label="العنوان"
           name="question"
-          defaultValue={question}
+          defaultValue={resolvedQuestion}
           register={register}
           error={errors.question?.message}
           placeHolder="أدخل عنوان أو موضوع الشرط..."
@@ -63,7 +64,7 @@ export function FormEditTermsConditions({ data, onSuccess }: FormEditTermsCondit
         <InputField
           label="المحتوى"
           name="answer"
-          defaultValue={answer}
+          defaultValue={resolvedAnswer}
           register={register}
           error={errors.answer?.message}
           placeHolder="أدخل محتوى الشروط..."

@@ -2,10 +2,12 @@ export type TermItem = {
   id: string;
   title: string;
   content: string;
+  question?: string;
+  answer?: string;
   isActive: boolean;
   createdAt: string;
   updatedAt: string;
-  [key: string]: any;
+  [key: string]: unknown;
 };
 
 // Aliases for backwards compatibility

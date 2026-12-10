@@ -1,5 +1,6 @@
 import { Axios } from "@/lib/axios";
 import { getAccessToken } from "@/lib/tokenStorage";
+import type { StaffMeResponse } from "@/features/employees/types";
 import type {
   LoginPayload,
   LoginResponse,
@@ -9,13 +10,9 @@ import type {
   RequestOtpResponse,
   ResetPasswordPayload,
   ResetPasswordResponse,
-  User,
   VerifyOtpPayload,
   VerifyOtpResponse,
 } from "@/types/auth";
-import type { StaffMeResponse } from "@/features/employees/types";
-import authResponseMock from "@/data/response/response_auth.json";
-import staffMeMock from "@/data/response/response_staff_me.json";
 
 export const authApi = {
   login: async (payload: LoginPayload): Promise<LoginResponse> => {
@@ -31,15 +28,13 @@ export const authApi = {
   },
 
   getMe: async (): Promise<MeResponse> => {
-    return {
-      success: true,
-      message: authResponseMock.message,
-      data: authResponseMock.data.user as User,
-    };
+    const response = await Axios.get<MeResponse>("/auth/me");
+    return response.data;
   },
 
   getStaffMe: async (): Promise<StaffMeResponse> => {
-    return staffMeMock as unknown as StaffMeResponse;
+    const response = await Axios.get<StaffMeResponse>("/admin/staff/me");
+    return response.data;
   },
 
   logout: async (refreshToken?: string | null): Promise<void> => {

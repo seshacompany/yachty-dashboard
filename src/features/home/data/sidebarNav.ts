@@ -17,7 +17,6 @@ import {
   Ship,
   ShoppingBag,
   Star,
-  UserCheck,
   Users,
 } from "lucide-react";
 import { lazy, type ComponentType, type LazyExoticComponent } from "react";
@@ -53,6 +52,10 @@ const CustomersPage = lazy(() =>
 
 const RentalsPage = lazy(() =>
   import("@/features/rentals/pages/RentalsPage").then((m) => ({ default: m.RentalsPage })),
+);
+
+const BoatSalesPage = lazy(() =>
+  import("@/features/boat-sales/pages/BoatSalesPage").then((m) => ({ default: m.BoatSalesPage })),
 );
 
 export type SidebarNavItemConfig = {
@@ -100,6 +103,7 @@ export const SIDEBAR_NAV_ITEMS: SidebarNavItemConfig[] = [
     title: "إدارة يخوت البيع",
     description: "إدارة ومراجعة إعلانات بيع اليخوت والمراكب والتحقق من وثائق الملكية.",
     to: "/yachts/sales",
+    Children: BoatSalesPage,
     icon: Ship,
   },
   {
@@ -110,14 +114,6 @@ export const SIDEBAR_NAV_ITEMS: SidebarNavItemConfig[] = [
     to: "/users",
     Children: CustomersPage,
     icon: Users,
-  },
-  {
-    id: "boat-owners",
-    label: "المُلاك",
-    title: "إدارة الملاك والمؤجرين",
-    description: "إدارة حسابات الملاك الأفراد، مؤجري المراكب، وبائعي اليخوت والمعدات المستعملة.",
-    to: "/merchants/owners",
-    icon: UserCheck,
   },
   {
     id: "marine-companies",

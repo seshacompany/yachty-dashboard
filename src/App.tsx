@@ -34,6 +34,7 @@ export default function App() {
             {SIDEBAR_NAV_ITEMS.filter((item) => item.to !== "/").map((item) => (
               <Route key={item.id} path={item.to} element={<DashboardPage />} />
             ))}
+            <Route path="/boat-sales" element={<Navigate to="/yachts/sales" replace />} />
             <Route path="*" element={<Navigate to="/" replace />} />
           </Route>
         </Route>

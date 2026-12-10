@@ -3,10 +3,11 @@ export type FaqItem = {
   question: string;
   answer: string;
   isActive: boolean;
+  status?: string;
   sortOrder?: number;
   createdAt: string;
   updatedAt: string;
-  [key: string]: any;
+  [key: string]: unknown;
 };
 
 // Aliases for compatibility

@@ -11,7 +11,9 @@ type TermsCardProps = {
 };
 
 export function TermsCard({ term, onView, onEdit, onDelete }: TermsCardProps) {
-  const { question, answer, isActive, createdAt } = term;
+  const { title, content, question, answer, isActive, createdAt } = term;
+  const displayTitle = question || title || "";
+  const displayContent = answer || content || "";
   const formattedDate = createdAt ? formatDateToDDMMYYYY(createdAt) : "";
 
   return (
@@ -19,7 +21,7 @@ export function TermsCard({ term, onView, onEdit, onDelete }: TermsCardProps) {
       <div className="flex flex-col gap-3">
         <div className="flex items-start justify-between gap-2">
           <h3 className="text-base font-semibold text-sidebar dark:text-white line-clamp-2 leading-relaxed">
-            {question}
+            {displayTitle}
           </h3>
           <div className="flex shrink-0 items-center gap-1">
             <Button
@@ -56,7 +58,7 @@ export function TermsCard({ term, onView, onEdit, onDelete }: TermsCardProps) {
         </div>
 
         <p className="text-sm text-secondary-light line-clamp-3 leading-relaxed">
-          {answer}
+          {displayContent}
         </p>
       </div>
 

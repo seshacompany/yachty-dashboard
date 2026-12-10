@@ -30,7 +30,7 @@ export type ReviewItem = {
   createdAt: string;
   updatedAt: string;
   isFeatured: boolean;
-  [key: string]: any;
+  [key: string]: unknown;
 };
 
 export type PaginationMeta = {
@@ -95,6 +95,6 @@ export type reviewItemType = {
   status?: "pending" | "active" | "inactive" | "suspended" | "deleted" | ReviewStatus;
   createdAt: string;
   updatedAt?: string;
-  [key: string]: any;
+  [key: string]: unknown;
 };
 export type ReviewType = ReviewItem;

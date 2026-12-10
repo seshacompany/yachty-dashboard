@@ -21,7 +21,8 @@ type FormEditFrequentlyAskedQuestionsProps = {
 };
 
 export function FormEditFrequentlyAskedQuestions({ data, onSuccess }: FormEditFrequentlyAskedQuestionsProps) {
-  const { answer, question, status } = data;
+  const { answer, question, status, isActive } = data;
+  const resolvedStatus = status ?? (isActive ? "active" : "inactive");
 
   const {
     register,
@@ -33,7 +34,7 @@ export function FormEditFrequentlyAskedQuestions({ data, onSuccess }: FormEditFr
     defaultValues: {
       answer,
       question,
-      status,
+      status: resolvedStatus,
     },
   });
 
@@ -75,7 +76,7 @@ export function FormEditFrequentlyAskedQuestions({ data, onSuccess }: FormEditFr
           label="ظهور السؤال"
           name="status"
           register={register}
-          defaultValue={status}
+          defaultValue={resolvedStatus}
           options={statusOptions}
           error={errors.status?.message}
         />
