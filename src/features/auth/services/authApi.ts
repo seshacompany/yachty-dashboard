@@ -1,4 +1,4 @@
-import { Axios } from "@/lib/axios";
+import { Axios, SECOND_API_BASE_URL } from "@/lib/axios";
 import { getAccessToken } from "@/lib/tokenStorage";
 import type { StaffMeResponse } from "@/features/employees/types";
 import type {
@@ -65,6 +65,7 @@ export const authApi = {
     const response = await Axios.post<RequestOtpResponse>(
       "/auth/forgot-password/request-otp",
       payload,
+      { baseURL: SECOND_API_BASE_URL },
     );
     return response.data;
   },

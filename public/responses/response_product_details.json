@@ -1,0 +1,49 @@
+{
+  "success": true,
+  "message": "Operation completed successfully",
+  "data": {
+    "id": "42181d7a-118b-4c21-9df0-3dba0287dae8",
+    "user_id": "7f46de52-5ef5-470a-97d1-77050be69402",
+    "equipment_class": "heavy",
+    "name": "render outbox",
+    "description": "Twin-turbo marine propulsion engine with electronic vessel control.",
+    "price": 25000,
+    "currency": "USD",
+    "stock_quantity": 2,
+    "files_url": [
+      {
+        "url": "https://res.cloudinary.com/dqdeuu4gd/image/upload/v1796929886/yakhty/1796929886048-730643-9781484206485.png",
+        "public_id": "yakhty/1796929886048-730643-9781484206485"
+      }
+    ],
+    "status": "pending_payment",
+    "approved_by": null,
+    "approved_at": null,
+    "rejection_reason": null,
+    "cart_eligible": false,
+    "created_at": "2026-12-10T19:11:27.011Z",
+    "updated_at": "2026-12-10T19:11:27.011Z",
+    "seller": {
+      "id": "7f46de52-5ef5-470a-97d1-77050be69402",
+      "role": "company",
+      "admin_type": null,
+      "email": "abdelrahman.7hmed55@gmail.com",
+      "phone": "+201012345678",
+      "status": "approved",
+      "email_verified": true,
+      "email_verified_at": "2026-11-12T18:21:12.638Z",
+      "approved_at": "2026-11-18T12:25:06.962Z",
+      "suspended_at": null,
+      "created_at": "2026-11-12T18:15:50.609Z",
+      "updated_at": "2026-11-18T12:25:07.518Z",
+      "deleted_at": null,
+      "profile": null,
+      "company": {
+        "company_name": "Abdo",
+        "registration_number": "12347855",
+        "address": "Hurghada Marina, Red Sea, Egypt",
+        "identity_documents_submitted": true
+      }
+    }
+  }
+}

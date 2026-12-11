@@ -1,0 +1,151 @@
+import { RotateCcw, Search, UserSearch, X } from "lucide-react";
+import {
+  Select,
+  SelectContent,
+  SelectItem,
+  SelectTrigger,
+  SelectValue,
+} from "@/ui/select";
+import {
+  EQUIPMENT_CLASS_OPTIONS,
+  MARKETPLACE_STATUS_OPTIONS,
+} from "../../data/marketplace.constants";
+import { useMarketplaceFilters } from "../../hooks/useMarketplaceFilters";
+
+type MarketplaceFilterBarProps = {
+  totalCount?: number;
+};
+
+export function MarketplaceFilterBar({
+  totalCount,
+}: MarketplaceFilterBarProps) {
+  const {
+    searchParams,
+    searchInput,
+    setSearchInput,
+    userIdInput,
+    setUserIdInput,
+    hasActiveFilters,
+    setFilterParam,
+    resetFilters,
+  } = useMarketplaceFilters();
+
+  const currentStatus = searchParams.get("status") || "all";
+  const currentEquipmentClass = searchParams.get("equipmentClass") || "all";
+
+  return (
+    <div className="w-full flex flex-col gap-4">
+      <div className="flex flex-col md:flex-row md:items-center justify-between gap-4">
+        <h2 className="text-xl font-bold text-navy dark:text-coastal-white shrink-0">
+          منتجات المتجر المباشر
+          {totalCount !== undefined ? ` (${totalCount})` : ""}
+        </h2>
+
+        {hasActiveFilters && (
+          <button
+            type="button"
+            onClick={resetFilters}
+            className="flex items-center gap-1.5 text-xs text-destructive hover:underline cursor-pointer self-start md:self-auto"
+          >
+            <RotateCcw size={13} />
+            <span>إعادة تعيين</span>
+          </button>
+        )}
+      </div>
+
+      <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3">
+        <div className="p-2 border rounded-lg border-sidebar/20 dark:border-white/20 bg-white dark:bg-card-dark flex gap-2 items-center">
+          <Search
+            size={17}
+            className="text-sidebar/60 dark:text-white/60 shrink-0"
+          />
+          <input
+            type="text"
+            value={searchInput}
+            onChange={(e) => setSearchInput(e.target.value)}
+            placeholder="البحث باسم المنتج أو الوصف..."
+            className="focus:outline-none text-sidebar dark:text-white placeholder:text-sidebar/50 dark:placeholder:text-white/40 flex-1 text-sm bg-transparent min-w-0"
+          />
+          {searchInput && (
+            <button
+              type="button"
+              onClick={() => {
+                setSearchInput("");
+                setFilterParam("search", undefined);
+              }}
+              className="text-sidebar/50 dark:text-white/40 hover:text-sidebar dark:hover:text-white cursor-pointer"
+            >
+              <X size={16} />
+            </button>
+          )}
+        </div>
+
+        <div className="p-2 border rounded-lg border-sidebar/20 dark:border-white/20 bg-white dark:bg-card-dark flex gap-2 items-center">
+          <UserSearch
+            size={17}
+            className="text-sidebar/60 dark:text-white/60 shrink-0"
+          />
+          <input
+            type="text"
+            value={userIdInput}
+            onChange={(e) => setUserIdInput(e.target.value)}
+            placeholder="معرف البائع (User ID)..."
+            className="focus:outline-none text-sidebar dark:text-white placeholder:text-sidebar/50 dark:placeholder:text-white/40 flex-1 text-sm bg-transparent min-w-0"
+          />
+          {userIdInput && (
+            <button
+              type="button"
+              onClick={() => {
+                setUserIdInput("");
+                setFilterParam("user_id", undefined);
+              }}
+              className="text-sidebar/50 dark:text-white/40 hover:text-sidebar dark:hover:text-white cursor-pointer"
+            >
+              <X size={16} />
+            </button>
+          )}
+        </div>
+
+        <Select
+          value={currentEquipmentClass}
+          onValueChange={(value) => setFilterParam("equipmentClass", value)}
+        >
+          <SelectTrigger className="w-full bg-white dark:bg-card-dark text-sidebar dark:text-white border-sidebar/20 dark:border-white/20">
+            <SelectValue placeholder="فئة المعدات" />
+          </SelectTrigger>
+          <SelectContent
+            dir="rtl"
+            className="bg-popover dark:bg-card-dark text-sidebar dark:text-white"
+          >
+            <SelectItem value="all">جميع الفئات</SelectItem>
+            {EQUIPMENT_CLASS_OPTIONS.map((option) => (
+              <SelectItem key={option.value} value={option.value}>
+                {option.label}
+              </SelectItem>
+            ))}
+          </SelectContent>
+        </Select>
+
+        <Select
+          value={currentStatus}
+          onValueChange={(value) => setFilterParam("status", value)}
+        >
+          <SelectTrigger className="w-full bg-white dark:bg-card-dark text-sidebar dark:text-white border-sidebar/20 dark:border-white/20">
+            <SelectValue placeholder="جميع الحالات" />
+          </SelectTrigger>
+          <SelectContent
+            dir="rtl"
+            className="bg-popover dark:bg-card-dark text-sidebar dark:text-white"
+          >
+            <SelectItem value="all">جميع الحالات</SelectItem>
+            {MARKETPLACE_STATUS_OPTIONS.map((option) => (
+              <SelectItem key={option.value} value={option.value}>
+                {option.label}
+              </SelectItem>
+            ))}
+          </SelectContent>
+        </Select>
+      </div>
+    </div>
+  );
+}

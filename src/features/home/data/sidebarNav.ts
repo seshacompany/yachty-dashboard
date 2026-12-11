@@ -57,6 +57,12 @@ const BoatSalesPage = lazy(() =>
   import("@/features/boat-sales/pages/BoatSalesPage").then((m) => ({ default: m.BoatSalesPage })),
 );
 
+const MarketplaceDirectPage = lazy(() =>
+  import("@/features/marketplace/pages/MarketplaceDirectPage").then((m) => ({
+    default: m.MarketplaceDirectPage,
+  })),
+);
+
 export type SidebarNavItemConfig = {
   id: string;
   label: string;
@@ -129,6 +135,7 @@ export const SIDEBAR_NAV_ITEMS: SidebarNavItemConfig[] = [
     title: "أدوات البيع ومستلزمات الصيد",
     description: "إدارة مستلزمات الصيد والقطع الخفيفة التي تتم عمليات بيعها وشحنها عبر المنصة.",
     to: "/marketplace/direct",
+    Children: MarketplaceDirectPage,
     icon: ShoppingBag,
   },
   {

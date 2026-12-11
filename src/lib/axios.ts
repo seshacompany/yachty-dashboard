@@ -14,10 +14,17 @@ import {
 import { useAuthStore } from "@/features/auth/store/authStore";
 import type { RefreshResponse } from "@/types/auth";
 
-const BASE_URL =
+const stripTrailingSlash = (url: string) => url.replace(/\/+$/, "");
+
+const BASE_URL = stripTrailingSlash(
   import.meta.env.VITE_API_BASE_URL ||
-  import.meta.env.VITE_API_URL ||
-  "";
+    import.meta.env.VITE_API_URL ||
+    "",
+);
+
+export const SECOND_API_BASE_URL = stripTrailingSlash(
+  import.meta.env.VITE_API_SECOND_URL || BASE_URL,
+);
 
 export const Axios: AxiosInstance = axios.create({
   baseURL: BASE_URL,
