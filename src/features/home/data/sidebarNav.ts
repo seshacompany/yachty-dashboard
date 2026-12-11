@@ -4,7 +4,6 @@ import {
   Anchor,
   Award,
   BarChart3,
-  Building2,
   Cog,
   CreditCard,
   FileText,
@@ -114,14 +113,6 @@ export const SIDEBAR_NAV_ITEMS: SidebarNavItemConfig[] = [
     to: "/users",
     Children: CustomersPage,
     icon: Users,
-  },
-  {
-    id: "marine-companies",
-    label: "الشركات",
-    title: "إدارة الشركات والوكلاء",
-    description: "إدارة حسابات شركات تصنيع وتوريد اليخوت والمراكب الجديدة والوكلاء المعتمدين.",
-    to: "/merchants/companies",
-    icon: Building2,
   },
   {
     id: "employees",

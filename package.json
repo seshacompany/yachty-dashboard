@@ -1,5 +1,6 @@
 {
-  "name": "dawairmasia-dashboard",
+  "name": "yachty-admin-dashboard",
+  "description": "Yachty Admin Dashboard",
   "private": true,
   "version": "0.0.0",
   "type": "module",
