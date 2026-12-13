@@ -4,7 +4,7 @@ import {
   Anchor,
   Award,
   BarChart3,
-  Cog,
+  ClipboardList,
   CreditCard,
   FileText,
   HelpCircle,
@@ -60,6 +60,12 @@ const BoatSalesPage = lazy(() =>
 const MarketplaceDirectPage = lazy(() =>
   import("@/features/marketplace/pages/MarketplaceDirectPage").then((m) => ({
     default: m.MarketplaceDirectPage,
+  })),
+);
+
+const OrdersPage = lazy(() =>
+  import("@/features/orders/pages/OrdersPage").then((m) => ({
+    default: m.OrdersPage,
   })),
 );
 
@@ -139,12 +145,13 @@ export const SIDEBAR_NAV_ITEMS: SidebarNavItemConfig[] = [
     icon: ShoppingBag,
   },
   {
-    id: "marketplace-heavy",
-    label: "المعدات الثقيلة",
-    title: "إدارة المعدات والمحركات البحرية",
-    description: "متابعة عروض وطلبات المعدات والمحركات البحرية الثقيلة التي تُنفذ صفقاتها خارج المنصة.",
-    to: "/marketplace/heavy-equipment",
-    icon: Cog,
+    id: "orders",
+    label: "الطلبات",
+    title: "إدارة الطلبات",
+    description: "متابعة طلبات الشراء، تفاصيل الشحن، حالات الدفع، وصافي مستحقات البائعين.",
+    to: "/orders",
+    Children: OrdersPage,
+    icon: ClipboardList,
   },
   {
     id: "payment-transactions",
