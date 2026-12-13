@@ -17,9 +17,7 @@ export const updateEmployeeSchema = z.object({
 
   jobTitle: z.string().optional(),
 
-  status: z
-    .enum(["approved", "suspended"])
-    .optional(),
+  status: z.enum(["approved", "suspended"]).optional(),
 
   phone: z.string().optional(),
 
@@ -28,6 +26,15 @@ export const updateEmployeeSchema = z.object({
   notifications: z.boolean(),
   boat_sales: z.boolean(),
   rentals: z.boolean(),
+  charters: z.boolean(),
+  marketplace: z.boolean(),
+  platform_fees: z.boolean(),
+  payments: z.boolean(),
+  listing_subscriptions: z.boolean(),
+  wallets: z.boolean(),
+  withdrawals: z.boolean(),
+  payouts: z.boolean(),
+  orders: z.boolean(),
 });
 
 export type UpdateEmployeeType = z.infer<typeof updateEmployeeSchema>;

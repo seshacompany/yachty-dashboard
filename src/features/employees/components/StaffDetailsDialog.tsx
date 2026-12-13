@@ -20,7 +20,7 @@ import {
 } from "lucide-react";
 import { statusBadgeStyles, statusValue } from "../data/tableData";
 import {
-  STAFF_PERMISSION_LABELS,
+  getStaffPermissionLabel,
   type StaffItem,
   type StaffStatus,
 } from "../types/staff.types";
@@ -211,19 +211,22 @@ export function StaffDetailsDialog({
               </span>
             </div>
 
-            <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 gap-2.5 pt-2">
+            <div className="grid grid-cols-2 sm:grid-cols-3 gap-2.5 pt-2">
               {permissionsList.length > 0 ? (
-                permissionsList.map((perm) => (
-                  <div
-                    key={perm}
-                    className="flex items-center gap-2 p-2.5 rounded-lg bg-card dark:bg-card-dark border border-primary/20 text-sidebar dark:text-white text-xs font-medium"
-                  >
-                    <CheckCircle2 className="size-4 text-primary shrink-0" />
-                    <span className="truncate">
-                      {STAFF_PERMISSION_LABELS[perm] || perm}
-                    </span>
-                  </div>
-                ))
+                permissionsList.map((perm) => {
+                  const label = getStaffPermissionLabel(perm);
+                  return (
+                    <div
+                      key={perm}
+                      className="flex items-center gap-2 p-2.5 rounded-lg bg-card dark:bg-card-dark border border-primary/20 text-sidebar dark:text-white text-xs font-medium"
+                    >
+                      <CheckCircle2 className="size-4 text-primary shrink-0" />
+                      <span className="truncate" title={label}>
+                        {label}
+                      </span>
+                    </div>
+                  );
+                })
               ) : (
                 <p className="text-xs text-sidebar/60 dark:text-white/60 col-span-full py-2">
                   لا توجد صلاحيات ممنوحة لهذا الموظف

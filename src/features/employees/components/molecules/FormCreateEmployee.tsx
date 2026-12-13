@@ -25,6 +25,10 @@ const employeeStatusOptions = [
 ];
 
 export function FormCreateEmployee({ onSuccess }: FormCreateEmployeeProps) {
+  const emptyPermissionDefaults = Object.fromEntries(
+    STAFF_PERMISSIONS.map((perm) => [perm, false]),
+  ) as Record<(typeof STAFF_PERMISSIONS)[number], boolean>;
+
   const {
     register,
     control,
@@ -40,11 +44,7 @@ export function FormCreateEmployee({ onSuccess }: FormCreateEmployeeProps) {
       phone: "",
       jobTitle: "",
       status: "approved",
-      users: false,
-      staff: false,
-      notifications: false,
-      boat_sales: false,
-      rentals: false,
+      ...emptyPermissionDefaults,
     },
   });
 

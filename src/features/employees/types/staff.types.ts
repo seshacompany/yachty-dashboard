@@ -7,17 +7,41 @@ export const STAFF_PERMISSIONS = [
   "notifications",
   "boat_sales",
   "rentals",
+  "charters",
+  "marketplace",
+  "platform_fees",
+  "payments",
+  "listing_subscriptions",
+  "wallets",
+  "withdrawals",
+  "payouts",
+  "orders",
 ] as const;
 
 export type StaffPermission = (typeof STAFF_PERMISSIONS)[number];
 
 export const STAFF_PERMISSION_LABELS: Record<StaffPermission, string> = {
-  users: "إدارة المستخدمين",
-  staff: "إدارة الموظفين",
+  users: "المستخدمين",
+  staff: "الموظفين",
   notifications: "الإشعارات",
-  boat_sales: "مبيعات اليخوت",
-  rentals: "إيجارات اليخوت",
+  boat_sales: "اليخوت (البيع)",
+  rentals: "اليخوت (الإيجار)",
+  charters: "الرحلات البحرية (Charters)",
+  marketplace: "المتجر المباشر (Marketplace)",
+  platform_fees: "النسب والعمولات",
+  payments: "عمليات الدفع",
+  listing_subscriptions: "اشتراكات الإدراج",
+  wallets: "المحافظ المالية",
+  withdrawals: "طلبات السحب",
+  payouts: "التحويلات المالية (Payouts)",
+  orders: "الطلبات",
 };
+
+export function getStaffPermissionLabel(permission: string): string {
+  return (
+    STAFF_PERMISSION_LABELS[permission as StaffPermission] || permission || "—"
+  );
+}
 
 export const STAFF_STATUS_LABELS: Record<StaffStatus, string> = {
   approved: "نشط",

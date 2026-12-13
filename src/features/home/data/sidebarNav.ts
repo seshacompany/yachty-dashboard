@@ -93,6 +93,15 @@ export const PERMISSION_ROUTES: Record<StaffPermission, string> = {
   notifications: "/messages/leads",
   boat_sales: "/yachts/sales",
   rentals: "/yachts/rental",
+  charters: "/yachts/charters",
+  marketplace: "/marketplace/direct",
+  platform_fees: "/finance/commissions",
+  payments: "/finance/transactions",
+  listing_subscriptions: "/finance/subscriptions",
+  wallets: "/finance/wallets",
+  withdrawals: "/finance/withdrawals",
+  payouts: "/finance/payouts",
+  orders: "/orders",
 };
 
 export const SIDEBAR_NAV_ITEMS: SidebarNavItemConfig[] = [
@@ -113,6 +122,7 @@ export const SIDEBAR_NAV_ITEMS: SidebarNavItemConfig[] = [
     to: "/yachts/rental",
     Children: RentalsPage,
     icon: Anchor,
+    permission: "rentals",
   },
   {
     id: "sales-yachts",
@@ -122,6 +132,7 @@ export const SIDEBAR_NAV_ITEMS: SidebarNavItemConfig[] = [
     to: "/yachts/sales",
     Children: BoatSalesPage,
     icon: Ship,
+    permission: "boat_sales",
   },
   {
     id: "users",
@@ -131,6 +142,7 @@ export const SIDEBAR_NAV_ITEMS: SidebarNavItemConfig[] = [
     to: "/users",
     Children: CustomersPage,
     icon: Users,
+    permission: "users",
   },
   {
     id: "employees",
@@ -140,6 +152,7 @@ export const SIDEBAR_NAV_ITEMS: SidebarNavItemConfig[] = [
     to: "/staff",
     Children: EmployeesPage,
     icon: ShieldCheck,
+    permission: "staff",
   },
   {
     id: "marketplace-direct",
@@ -149,6 +162,7 @@ export const SIDEBAR_NAV_ITEMS: SidebarNavItemConfig[] = [
     to: "/marketplace/direct",
     Children: MarketplaceDirectPage,
     icon: ShoppingBag,
+    permission: "marketplace",
   },
   {
     id: "orders",
@@ -158,6 +172,7 @@ export const SIDEBAR_NAV_ITEMS: SidebarNavItemConfig[] = [
     to: "/orders",
     Children: OrdersPage,
     icon: ClipboardList,
+    permission: "orders",
   },
   {
     id: "payment-transactions",
@@ -167,6 +182,7 @@ export const SIDEBAR_NAV_ITEMS: SidebarNavItemConfig[] = [
     to: "/finance/transactions",
     Children: PaymentsPage,
     icon: CreditCard,
+    permission: "payments",
   },
   {
     id: "lead-messages",
@@ -176,6 +192,7 @@ export const SIDEBAR_NAV_ITEMS: SidebarNavItemConfig[] = [
     to: "/messages/leads",
     Children: MessagesPage,
     icon: Mail,
+    permission: "notifications",
   },
   {
     id: "rental-chats",
@@ -243,5 +260,6 @@ export const SIDEBAR_NAV_ITEMS: SidebarNavItemConfig[] = [
     description: "التحكم في تحديد وتعديل نسب العمولات ورسوم العمليات على حجوزات التأجير والمبيعات.",
     to: "/finance/commissions",
     icon: Percent,
+    permission: "platform_fees",
   },
 ];

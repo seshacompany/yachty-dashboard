@@ -1,7 +1,7 @@
 import { useEffect } from "react";
 import { useForm } from "react-hook-form";
 import { zodResolver } from "@hookform/resolvers/zod";
-import { Edit, Loader2, ShieldCheck } from "lucide-react";
+import { Edit, Loader2 } from "lucide-react";
 import {
   Dialog,
   DialogContent,
@@ -11,7 +11,6 @@ import {
 } from "@/ui/dialog";
 import { Input } from "@/shared/ui/input";
 import { Button } from "@/shared/ui/button";
-import { Checkbox } from "@/ui/checkbox";
 import { Label } from "@/shared/ui/label";
 import {
   updateStaffSchema,
@@ -20,11 +19,11 @@ import {
 import { useUpdateStaff } from "../hooks/useUpdateStaff";
 import {
   STAFF_PERMISSIONS,
-  STAFF_PERMISSION_LABELS,
   type StaffItem,
   type StaffPermission,
   type UpdateStaffPayload,
 } from "../types/staff.types";
+import { StaffPermissionsSelector } from "./molecules/StaffPermissionsSelector";
 
 interface UpdateStaffDialogProps {
   staff: StaffItem | null;
@@ -210,73 +209,15 @@ export function UpdateStaffDialog({
             </div>
           </div>
 
-          {/* Permissions Section */}
-          <div className="space-y-3 rounded-xl border border-sidebar/10 dark:border-white/10 p-4 bg-muted/20 dark:bg-popover-dark/20">
-            <div className="flex items-center justify-between">
-              <div className="flex items-center gap-2">
-                <ShieldCheck className="size-4.5 text-primary" />
-                <Label className="text-sm font-bold text-sidebar dark:text-white">
-                  صلاحيات الموظف <span className="text-destructive">*</span>
-                </Label>
-                <span className="text-xs text-sidebar/60 dark:text-white/60">
-                  ({selectedPermissions.length} من {STAFF_PERMISSIONS.length})
-                </span>
-              </div>
-              <div className="flex items-center gap-2">
-                <button
-                  type="button"
-                  onClick={handleSelectAllPermissions}
-                  disabled={isPending}
-                  className="text-xs font-medium text-primary hover:underline cursor-pointer"
-                >
-                  تحديد الكل
-                </button>
-                <span className="text-sidebar/30 dark:text-white/30">|</span>
-                <button
-                  type="button"
-                  onClick={handleDeselectAllPermissions}
-                  disabled={isPending}
-                  className="text-xs font-medium text-destructive hover:underline cursor-pointer"
-                >
-                  إلغاء التحديد
-                </button>
-              </div>
-            </div>
-
-            <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 gap-2.5 pt-2">
-              {STAFF_PERMISSIONS.map((perm) => {
-                const isChecked = Boolean(selectedPermissions.includes(perm));
-                return (
-                  <label
-                    key={perm}
-                    htmlFor={`edit-perm-${perm}`}
-                    className={`flex items-center gap-2.5 p-2.5 rounded-lg border transition-all cursor-pointer select-none ${
-                      isChecked
-                        ? "border-primary bg-primary/10 text-sidebar dark:text-white font-medium shadow-2xs"
-                        : "bg-card dark:bg-card-dark/60 border-sidebar/10 dark:border-white/10 text-sidebar/70 dark:text-white/70 hover:border-primary/20"
-                    }`}
-                  >
-                    <Checkbox
-                      id={`edit-perm-${perm}`}
-                      checked={isChecked}
-                      disabled={isPending}
-                      onCheckedChange={() => {
-                        if (!isPending) handleTogglePermission(perm);
-                      }}
-                    />
-                    <span className="text-xs font-medium truncate">
-                      {STAFF_PERMISSION_LABELS[perm]}
-                    </span>
-                  </label>
-                );
-              })}
-            </div>
-            {errors.permissions && (
-              <p className="text-xs text-destructive font-medium">
-                {errors.permissions.message}
-              </p>
-            )}
-          </div>
+          <StaffPermissionsSelector
+            idPrefix="edit"
+            selectedPermissions={selectedPermissions}
+            disabled={isPending}
+            errorMessage={errors.permissions?.message}
+            onToggle={handleTogglePermission}
+            onSelectAll={handleSelectAllPermissions}
+            onClearAll={handleDeselectAllPermissions}
+          />
 
           {/* Form Actions */}
           <div className="flex items-center justify-end gap-3 border-t border-sidebar/10 dark:border-white/10 pt-4">

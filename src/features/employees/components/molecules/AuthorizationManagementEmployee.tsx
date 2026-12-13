@@ -27,14 +27,12 @@ export function AuthorizationManagementEmployee({ row }: Props) {
   const hasPerm = (perm: StaffPermission) =>
     Boolean(row.permissions?.includes(perm));
 
+  const defaultPermissionValues = Object.fromEntries(
+    STAFF_PERMISSIONS.map((perm) => [perm, hasPerm(perm)]),
+  ) as PermissionsFormValues;
+
   const { handleSubmit, control } = useForm<PermissionsFormValues>({
-    defaultValues: {
-      users: hasPerm("users"),
-      staff: hasPerm("staff"),
-      notifications: hasPerm("notifications"),
-      boat_sales: hasPerm("boat_sales"),
-      rentals: hasPerm("rentals"),
-    },
+    defaultValues: defaultPermissionValues,
   });
 
   const { mutateAsync: updateEmployeeMutation, isPending } =

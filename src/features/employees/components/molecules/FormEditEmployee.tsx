@@ -34,6 +34,10 @@ export function FormEditEmployee({ row, onSuccess }: FormEditEmployeeProps) {
   const hasPerm = (perm: (typeof STAFF_PERMISSIONS)[number]) =>
     Boolean(row.permissions?.includes(perm));
 
+  const permissionDefaults = Object.fromEntries(
+    STAFF_PERMISSIONS.map((perm) => [perm, hasPerm(perm)]),
+  ) as Record<(typeof STAFF_PERMISSIONS)[number], boolean>;
+
   const {
     register,
     control,
@@ -47,11 +51,7 @@ export function FormEditEmployee({ row, onSuccess }: FormEditEmployeeProps) {
       phone: row.phone || "",
       jobTitle: row.jobTitle || "",
       status: row.status,
-      users: hasPerm("users"),
-      staff: hasPerm("staff"),
-      notifications: hasPerm("notifications"),
-      boat_sales: hasPerm("boat_sales"),
-      rentals: hasPerm("rentals"),
+      ...permissionDefaults,
     },
   });
 
