@@ -69,6 +69,12 @@ const OrdersPage = lazy(() =>
   })),
 );
 
+const PaymentsPage = lazy(() =>
+  import("@/features/payments/pages/PaymentsPage").then((m) => ({
+    default: m.PaymentsPage,
+  })),
+);
+
 export type SidebarNavItemConfig = {
   id: string;
   label: string;
@@ -159,6 +165,7 @@ export const SIDEBAR_NAV_ITEMS: SidebarNavItemConfig[] = [
     title: "سجل المدفوعات والمعاملات",
     description: "تتبع كافة المدفوعات الإلكترونية، الحجوزات، المحافظ المالية وحالات السداد.",
     to: "/finance/transactions",
+    Children: PaymentsPage,
     icon: CreditCard,
   },
   {
