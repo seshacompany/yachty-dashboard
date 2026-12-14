@@ -1,4 +1,5 @@
-import { Building2, CheckCircle2, XCircle } from "lucide-react";
+import { Building2 } from "lucide-react";
+import { DetailField } from "@/shared/components/DetailField";
 import {
   getMarketplaceSellerName,
   type ProductSeller,
@@ -13,7 +14,6 @@ export function MarketplaceSellerSection({
   seller,
   userId,
 }: MarketplaceSellerSectionProps) {
-  const displayName = getMarketplaceSellerName(seller);
   const company = seller?.company;
 
   return (
@@ -22,78 +22,18 @@ export function MarketplaceSellerSection({
         <Building2 className="size-4" />
         <span>بيانات البائع</span>
       </div>
-
-      <div className="grid grid-cols-1 sm:grid-cols-2 gap-3 text-xs">
-        <div className="flex flex-col gap-0.5">
-          <span className="text-muted-foreground">الاسم / الشركة</span>
-          <span className="font-semibold text-sidebar dark:text-white">
-            {displayName}
-          </span>
-        </div>
-
-        <div className="flex flex-col gap-0.5">
-          <span className="text-muted-foreground">رقم الهاتف</span>
-          <span className="font-medium text-sidebar dark:text-white" dir="ltr">
-            {seller?.phone || "—"}
-          </span>
-        </div>
-
-        <div className="flex flex-col gap-0.5 sm:col-span-2">
-          <span className="text-muted-foreground">البريد الإلكتروني</span>
-          <span
-            className="font-medium text-sidebar dark:text-white break-all"
-            dir="ltr"
-          >
-            {seller?.email || "—"}
-          </span>
-        </div>
-
+      <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
+        <DetailField label="الاسم / الشركة" value={getMarketplaceSellerName(seller)} valueClassName="font-semibold" />
+        <DetailField label="رقم الهاتف" value={seller?.phone || "—"} ltr />
+        <DetailField label="البريد الإلكتروني" value={seller?.email || "—"} ltr className="sm:col-span-2" />
         {company && (
           <>
-            <div className="flex flex-col gap-0.5">
-              <span className="text-muted-foreground">رقم السجل التجاري</span>
-              <span className="font-medium text-sidebar dark:text-white">
-                {company.registration_number || "—"}
-              </span>
-            </div>
-
-            <div className="flex flex-col gap-0.5">
-              <span className="text-muted-foreground">توثيق المستندات</span>
-              <span className="inline-flex items-center gap-1 font-medium">
-                {company.identity_documents_submitted ? (
-                  <>
-                    <CheckCircle2 className="size-3.5 text-emerald-600 dark:text-emerald-400" />
-                    <span className="text-emerald-600 dark:text-emerald-400">
-                      تم التقديم
-                    </span>
-                  </>
-                ) : (
-                  <>
-                    <XCircle className="size-3.5 text-muted-foreground" />
-                    <span className="text-muted-foreground">غير مكتمل</span>
-                  </>
-                )}
-              </span>
-            </div>
-
-            <div className="flex flex-col gap-0.5 sm:col-span-2">
-              <span className="text-muted-foreground">العنوان</span>
-              <span className="font-medium text-sidebar dark:text-white">
-                {company.address || "—"}
-              </span>
-            </div>
+            <DetailField label="رقم السجل التجاري" value={company.registration_number || "—"} />
+            <DetailField label="توثيق المستندات" value={company.identity_documents_submitted ? "تم التقديم" : "غير مكتمل"} />
+            <DetailField label="العنوان" value={company.address || "—"} className="sm:col-span-2" />
           </>
         )}
-
-        <div className="flex flex-col gap-0.5 sm:col-span-2">
-          <span className="text-muted-foreground">معرف البائع (User ID)</span>
-          <span
-            className="font-mono text-[11px] text-muted-foreground break-all"
-            dir="ltr"
-          >
-            {seller?.id || userId || "—"}
-          </span>
-        </div>
+        <DetailField label="معرف البائع (User ID)" value={seller?.id || userId || "—"} mono ltr className="sm:col-span-2" />
       </div>
     </div>
   );

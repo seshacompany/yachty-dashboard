@@ -1,35 +1,29 @@
 import { useEffect, useState } from "react";
 import type {
   Payout,
+  PayoutStatus,
   ReconcilePayoutPayload,
   ReconcilePayoutStatus,
 } from "../types/payouts.types";
 import { useReconcilePayout } from "./useReconcilePayout";
+
+const isReconcilePayoutStatus = (status: PayoutStatus): status is ReconcilePayoutStatus =>
+  status === "processing" || status === "completed" || status === "failed";
 
 export function usePayoutReconcileForm(
   payout: Payout | null,
   open: boolean,
   onOpenChange: (open: boolean) => void,
 ) {
-  const [selectedStatus, setSelectedStatus] =
-    useState<ReconcilePayoutStatus>("completed");
+  const [selectedStatus, setSelectedStatus] = useState<ReconcilePayoutStatus>("completed");
   const [providerPayoutId, setProviderPayoutId] = useState("");
   const [failureReason, setFailureReason] = useState("");
   const [reasonError, setReasonError] = useState<string | null>(null);
-
-  const reconcileMutation = useReconcilePayout();
+  const mutation = useReconcilePayout();
 
   useEffect(() => {
     if (!open || !payout) return;
-    if (
-      payout.status === "processing" ||
-      payout.status === "completed" ||
-      payout.status === "failed"
-    ) {
-      setSelectedStatus(payout.status);
-    } else {
-      setSelectedStatus("completed");
-    }
+    setSelectedStatus(isReconcilePayoutStatus(payout.status) ? payout.status : "completed");
     setProviderPayoutId(payout.provider_payout_id ?? "");
     setFailureReason(payout.failure_reason ?? "");
     setReasonError(null);
@@ -38,61 +32,34 @@ export function usePayoutReconcileForm(
   const handleStatusChange = (status: ReconcilePayoutStatus) => {
     setSelectedStatus(status);
     setReasonError(null);
-    if (status !== "failed") {
-      setFailureReason("");
-    }
+    if (status !== "failed") setFailureReason("");
   };
 
-  const handleFailureReasonChange = (value: string) => {
-    setFailureReason(value);
+  const handleFailureReasonChange = (val: string) => {
+    setFailureReason(val);
     if (reasonError) setReasonError(null);
   };
 
-  const handleOpenChange = (nextOpen: boolean) => {
-    if (!reconcileMutation.isPending) {
-      onOpenChange(nextOpen);
-    }
+  const handleOpenChange = (next: boolean) => {
+    if (!mutation.isPending) onOpenChange(next);
   };
 
   const handleSubmit = (e: React.FormEvent) => {
     e.preventDefault();
     if (!payout) return;
-
     const trimmedReason = failureReason.trim();
     if (selectedStatus === "failed" && !trimmedReason) {
       setReasonError("يرجى إدخال سبب فشل التحويل قبل التأكيد");
       return;
     }
-
-    const trimmedProviderId = providerPayoutId.trim();
+    const trimmedRef = providerPayoutId.trim();
     const payload: ReconcilePayoutPayload = {
       status: selectedStatus,
-      ...(trimmedProviderId ? { provider_payout_id: trimmedProviderId } : {}),
-      ...(selectedStatus === "failed" && trimmedReason
-        ? { failure_reason: trimmedReason }
-        : {}),
+      ...(trimmedRef ? { provider_payout_id: trimmedRef } : {}),
+      ...(selectedStatus === "failed" && trimmedReason ? { failure_reason: trimmedReason } : {}),
     };
-
-    reconcileMutation.mutate(
-      { id: payout.id, payload },
-      {
-        onSuccess: () => {
-          onOpenChange(false);
-        },
-      },
-    );
+    mutation.mutate({ id: payout.id, payload }, { onSuccess: () => onOpenChange(false) });
   };
 
-  return {
-    selectedStatus,
-    providerPayoutId,
-    setProviderPayoutId,
-    failureReason,
-    reasonError,
-    isPending: reconcileMutation.isPending,
-    handleStatusChange,
-    handleFailureReasonChange,
-    handleOpenChange,
-    handleSubmit,
-  };
+  return { selectedStatus, providerPayoutId, setProviderPayoutId, failureReason, reasonError, isPending: mutation.isPending, handleStatusChange, handleFailureReasonChange, handleOpenChange, handleSubmit };
 }

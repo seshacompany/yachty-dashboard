@@ -1,5 +1,6 @@
-import { CheckCircle2, Package, XCircle } from "lucide-react";
+import { Package } from "lucide-react";
 import { formatDateToDDMMYYYY } from "@/lib/formatDate";
+import { DetailField } from "@/shared/components/DetailField";
 import type { MarketplaceProduct } from "../../types/marketplace.types";
 import { EquipmentClassBadge } from "../atoms/EquipmentClassBadge";
 import { MarketplaceStatusBadge } from "../atoms/MarketplaceStatusBadge";
@@ -17,71 +18,18 @@ export function MarketplaceProductInfoSection({
         <Package className="size-4" />
         <span>معلومات المنتج</span>
       </div>
-
       <p className="text-xs leading-relaxed text-sidebar/80 dark:text-white/80">
         {product.description || "لا يوجد وصف متاح"}
       </p>
-
-      <div className="grid grid-cols-2 gap-3 text-xs pt-1">
-        <div className="flex flex-col gap-1">
-          <span className="text-muted-foreground">الفئة</span>
-          <div>
-            <EquipmentClassBadge equipmentClass={product.equipment_class} />
-          </div>
-        </div>
-
-        <div className="flex flex-col gap-1">
-          <span className="text-muted-foreground">الحالة</span>
-          <div>
-            <MarketplaceStatusBadge status={product.status} />
-          </div>
-        </div>
-
-        <div className="flex flex-col gap-0.5">
-          <span className="text-muted-foreground">السعر</span>
-          <span className="font-bold text-sidebar dark:text-white">
-            {product.price.toLocaleString()} {product.currency}
-          </span>
-        </div>
-
-        <div className="flex flex-col gap-0.5">
-          <span className="text-muted-foreground">الكمية بالمخزون</span>
-          <span className="font-semibold text-sidebar dark:text-white">
-            {product.stock_quantity} قطعة
-          </span>
-        </div>
-
-        <div className="flex flex-col gap-0.5">
-          <span className="text-muted-foreground">مؤهل للسلة المباشرة</span>
-          <span className="inline-flex items-center gap-1 font-medium">
-            {product.cart_eligible ? (
-              <>
-                <CheckCircle2 className="size-3.5 text-emerald-600 dark:text-emerald-400" />
-                <span className="text-emerald-600 dark:text-emerald-400">نعم</span>
-              </>
-            ) : (
-              <>
-                <XCircle className="size-3.5 text-muted-foreground" />
-                <span className="text-muted-foreground">لا</span>
-              </>
-            )}
-          </span>
-        </div>
-
-        <div className="flex flex-col gap-0.5">
-          <span className="text-muted-foreground">تاريخ الإضافة</span>
-          <span className="font-medium text-sidebar dark:text-white">
-            {product.created_at ? formatDateToDDMMYYYY(product.created_at) : "—"}
-          </span>
-        </div>
-
+      <div className="grid grid-cols-2 gap-3 pt-1">
+        <DetailField label="الفئة" value={<EquipmentClassBadge equipmentClass={product.equipment_class} />} />
+        <DetailField label="الحالة" value={<MarketplaceStatusBadge status={product.status} />} />
+        <DetailField label="السعر" value={`${product.price.toLocaleString()} ${product.currency}`} valueClassName="font-bold" />
+        <DetailField label="الكمية بالمخزون" value={`${product.stock_quantity} قطعة`} />
+        <DetailField label="مؤهل للسلة المباشرة" value={product.cart_eligible ? "نعم" : "لا"} />
+        <DetailField label="تاريخ الإضافة" value={product.created_at ? formatDateToDDMMYYYY(product.created_at) : "—"} />
         {product.approved_at && (
-          <div className="flex flex-col gap-0.5 col-span-2">
-            <span className="text-muted-foreground">تاريخ الاعتماد</span>
-            <span className="font-medium text-sidebar dark:text-white">
-              {formatDateToDDMMYYYY(product.approved_at)}
-            </span>
-          </div>
+          <DetailField label="تاريخ الاعتماد" value={formatDateToDDMMYYYY(product.approved_at)} className="col-span-2" />
         )}
       </div>
     </div>
