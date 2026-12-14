@@ -5,6 +5,7 @@ import {
   Award,
   BarChart3,
   ClipboardList,
+  Compass,
   CreditCard,
   FileText,
   HelpCircle,
@@ -75,6 +76,12 @@ const PaymentsPage = lazy(() =>
   })),
 );
 
+const ChartersPage = lazy(() =>
+  import("@/features/charters/pages/ChartersPage").then((m) => ({
+    default: m.ChartersPage,
+  })),
+);
+
 export type SidebarNavItemConfig = {
   id: string;
   label: string;
@@ -135,24 +142,14 @@ export const SIDEBAR_NAV_ITEMS: SidebarNavItemConfig[] = [
     permission: "boat_sales",
   },
   {
-    id: "users",
-    label: "المستخدمين",
-    title: "إدارة حسابات المستخدمين",
-    description: "إدارة الحسابات المسجلة بالمنصة، سجل النشاطات، وحالات الحسابات.",
-    to: "/users",
-    Children: CustomersPage,
-    icon: Users,
-    permission: "users",
-  },
-  {
-    id: "employees",
-    label: "الموظفين",
-    title: "إدارة فريق العمل والصلاحيات",
-    description: "إدارة حسابات موظفي لوحة التحكم وتوزيع الأدوار والصلاحيات الإدارية.",
-    to: "/staff",
-    Children: EmployeesPage,
-    icon: ShieldCheck,
-    permission: "staff",
+    id: "charters",
+    label: "الرحلات البحرية",
+    title: "إدارة الرحلات البحرية (Charters)",
+    description: "مراجعة واعتماد رحلات اليخوت متعددة الأيام، مسارات الإبحار، الطاقم، والأسعار اليومية.",
+    to: "/yachts/charters",
+    Children: ChartersPage,
+    icon: Compass,
+    permission: "charters",
   },
   {
     id: "marketplace-direct",
@@ -183,6 +180,26 @@ export const SIDEBAR_NAV_ITEMS: SidebarNavItemConfig[] = [
     Children: PaymentsPage,
     icon: CreditCard,
     permission: "payments",
+  },
+  {
+    id: "users",
+    label: "المستخدمين",
+    title: "إدارة حسابات المستخدمين",
+    description: "إدارة الحسابات المسجلة بالمنصة، سجل النشاطات، وحالات الحسابات.",
+    to: "/users",
+    Children: CustomersPage,
+    icon: Users,
+    permission: "users",
+  },
+  {
+    id: "employees",
+    label: "الموظفين",
+    title: "إدارة فريق العمل والصلاحيات",
+    description: "إدارة حسابات موظفي لوحة التحكم وتوزيع الأدوار والصلاحيات الإدارية.",
+    to: "/staff",
+    Children: EmployeesPage,
+    icon: ShieldCheck,
+    permission: "staff",
   },
   {
     id: "lead-messages",
