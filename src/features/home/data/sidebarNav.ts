@@ -2,6 +2,8 @@ import type { LucideIcon } from "lucide-react";
 import {
   AlertTriangle,
   Anchor,
+  ArrowDownToLine,
+  ArrowUpRight,
   Award,
   BarChart3,
   ClipboardList,
@@ -9,6 +11,7 @@ import {
   CreditCard,
   FileText,
   HelpCircle,
+  Landmark,
   Mail,
   MessageCircleCheck,
   MessageSquare,
@@ -82,6 +85,28 @@ const ChartersPage = lazy(() =>
   })),
 );
 
+const PayoutDestinationsPage = lazy(() =>
+  import(
+    "@/features/payout-destinations/pages/PayoutDestinationsPage"
+  ).then((m) => ({
+    default: m.PayoutDestinationsPage,
+  })),
+);
+
+const WithdrawalRequestsPage = lazy(() =>
+  import(
+    "@/features/withdrawal-requests/pages/WithdrawalRequestsPage"
+  ).then((m) => ({
+    default: m.WithdrawalRequestsPage,
+  })),
+);
+
+const PayoutsPage = lazy(() =>
+  import("@/features/payouts/pages/PayoutsPage").then((m) => ({
+    default: m.PayoutsPage,
+  })),
+);
+
 export type SidebarNavItemConfig = {
   id: string;
   label: string;
@@ -106,7 +131,7 @@ export const PERMISSION_ROUTES: Record<StaffPermission, string> = {
   payments: "/finance/transactions",
   listing_subscriptions: "/finance/subscriptions",
   wallets: "/finance/wallets",
-  withdrawals: "/finance/withdrawals",
+  withdrawals: "/finance/withdrawal-requests",
   payouts: "/finance/payouts",
   orders: "/orders",
 };
@@ -180,6 +205,36 @@ export const SIDEBAR_NAV_ITEMS: SidebarNavItemConfig[] = [
     Children: PaymentsPage,
     icon: CreditCard,
     permission: "payments",
+  },
+  {
+    id: "payout-destinations",
+    label: "وسائل السحب",
+    title: "إدارة وتوثيق وسائل السحب البنكية",
+    description: "مراجعة وتوثيق الحسابات البنكية ووسائل السحب المسجلة للملاك والشركات بالمنصة.",
+    to: "/finance/payout-destinations",
+    Children: PayoutDestinationsPage,
+    icon: Landmark,
+    permission: "payouts",
+  },
+  {
+    id: "withdrawal-requests",
+    label: "طلبات السحب",
+    title: "إدارة طلبات السحب المالي",
+    description: "مراجعة واعتماد أو رفض طلبات سحب الأرصدة المقدمة من الملاك والشركات.",
+    to: "/finance/withdrawal-requests",
+    Children: WithdrawalRequestsPage,
+    icon: ArrowDownToLine,
+    permission: "withdrawals",
+  },
+  {
+    id: "payouts",
+    label: "التحويلات المالية",
+    title: "إدارة ومتابعة التحويلات المالية",
+    description: "متابعة التحويلات المالية المنفذة عبر بوابة الدفع وتسوية حالات التحويل للحسابات البنكية.",
+    to: "/finance/payouts",
+    Children: PayoutsPage,
+    icon: ArrowUpRight,
+    permission: "payouts",
   },
   {
     id: "users",

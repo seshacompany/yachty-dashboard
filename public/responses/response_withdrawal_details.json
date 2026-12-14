@@ -1,0 +1,63 @@
+{
+  "success": true,
+  "message": "Operation completed successfully",
+  "data": {
+    "id": "9dec7b13-fcb3-4177-a023-6834b854e23f",
+    "wallet_id": "3d4944e5-1e81-4558-8d4a-43c64de525cc",
+    "requested_by": "7f46de52-5ef5-470a-97d1-77050be69402",
+    "amount": "140.00",
+    "currency": "USD",
+    "status": "approved",
+    "destination_id": "b2f3e52d-f273-420c-a082-64116a3d025d",
+    "destination": {
+      "id": "b2f3e52d-f273-420c-a082-64116a3d025d",
+      "user_id": "7f46de52-5ef5-470a-97d1-77050be69402",
+      "destination_type": "bank_account",
+      "bank_name": "Commercial International Bank (CIB)",
+      "account_holder": "Marine Services US",
+      "currency": "USD",
+      "verification_status": "verified",
+      "provider_code": "stripe",
+      "last4": "6789",
+      "is_default": true,
+      "created_at": "2026-12-06T16:51:50.830Z",
+      "updated_at": "2026-12-06T16:51:50.830Z"
+    },
+    "reviewed_by": "d2ac1682-d931-4e2f-98ae-fb39ab8b3caa",
+    "reviewed_at": "2026-12-10T20:02:17.670Z",
+    "created_at": "2026-12-10T19:15:28.072Z",
+    "updated_at": "2026-12-10T20:02:17.739Z",
+    "payout": {
+      "id": "e953d866-b6bf-4add-bb29-af123d6760fb",
+      "wallet_id": "3d4944e5-1e81-4558-8d4a-43c64de525cc",
+      "withdrawal_request_id": "9dec7b13-fcb3-4177-a023-6834b854e23f",
+      "provider_code": "stripe",
+      "provider_payout_id": "po_1UlDXk24hSYROXjmmjU0qYO3",
+      "amount": "140.00",
+      "currency": "USD",
+      "status": "completed",
+      "processed_at": "2026-12-10T20:02:23.097Z",
+      "failure_reason": null,
+      "destination_id": "b2f3e52d-f273-420c-a082-64116a3d025d",
+      "created_at": "2026-12-10T20:02:17.739Z",
+      "updated_at": "2026-12-10T20:02:22.755Z"
+    },
+    "requester": {
+      "id": "7f46de52-5ef5-470a-97d1-77050be69402",
+      "role": "company",
+      "admin_type": null,
+      "email": "abdelrahman.7hmed55@gmail.com",
+      "phone": "+201012345678",
+      "status": "approved",
+      "email_verified": true,
+      "email_verified_at": "2026-11-12T18:21:12.638Z",
+      "approved_at": "2026-11-18T12:25:06.962Z",
+      "suspended_at": null,
+      "created_at": "2026-11-12T18:15:50.609Z",
+      "updated_at": "2026-11-18T12:25:07.518Z",
+      "deleted_at": null,
+      "profile": null,
+      "company": null
+    }
+  }
+}

@@ -1,0 +1,42 @@
+{
+  "success": true,
+  "message": "Operation completed successfully",
+  "data": [
+    {
+      "id": "3080592a-6028-45d9-a18f-cc1016097af7",
+      "user_id": "7f46de52-5ef5-470a-97d1-77050be69402",
+      "destination_type": "bank_account",
+      "bank_name": "Commercial International Bank (CIB)",
+      "account_holder": "Marine Services EG",
+      "currency": "EGP",
+      "verification_status": "verified",
+      "provider_code": "stripe",
+      "last4": "0002",
+      "is_default": true,
+      "created_at": "2026-12-09T17:34:30.148Z",
+      "updated_at": "2026-12-09T17:34:30.148Z"
+    },
+    {
+      "id": "b2f3e52d-f273-420c-a082-64116a3d025d",
+      "user_id": "7f46de52-5ef5-470a-97d1-77050be69402",
+      "destination_type": "bank_account",
+      "bank_name": "Commercial International Bank (CIB)",
+      "account_holder": "Marine Services US",
+      "currency": "USD",
+      "verification_status": "verified",
+      "provider_code": "stripe",
+      "last4": "6789",
+      "is_default": true,
+      "created_at": "2026-12-06T16:51:50.830Z",
+      "updated_at": "2026-12-06T16:51:50.830Z"
+    }
+  ],
+  "meta": {
+    "page": 1,
+    "limit": 20,
+    "total": 2,
+    "totalPages": 1,
+    "hasPrev": false,
+    "hasNext": false
+  }
+}
