@@ -20,7 +20,9 @@ import {
   Ship,
   ShoppingBag,
   Star,
+  TrendingUp,
   Users,
+  Wallet,
 } from "lucide-react";
 import { lazy, type ComponentType, type LazyExoticComponent } from "react";
 import type { StaffPermission } from "@/features/employees/types";
@@ -110,6 +112,18 @@ const PayoutsPage = lazy(() =>
 const PlatformFeesPage = lazy(() =>
   import("@/features/platform-fees/pages/PlatformFeesPage").then((m) => ({
     default: m.PlatformFeesPage,
+  })),
+);
+
+const WalletsPage = lazy(() =>
+  import("@/features/wallets/pages/WalletsPage").then((m) => ({
+    default: m.WalletsPage,
+  })),
+);
+
+const EarningsPage = lazy(() =>
+  import("@/features/wallets/pages/EarningsPage").then((m) => ({
+    default: m.EarningsPage,
   })),
 );
 
@@ -203,6 +217,16 @@ export const SIDEBAR_NAV_ITEMS: SidebarNavItemConfig[] = [
     permission: "orders",
   },
   {
+    id: "users",
+    label: "المستخدمين",
+    title: "إدارة حسابات المستخدمين",
+    description: "إدارة الحسابات المسجلة بالمنصة، سجل النشاطات، وحالات الحسابات.",
+    to: "/users",
+    Children: CustomersPage,
+    icon: Users,
+    permission: "users",
+  },
+  {
     id: "payment-transactions",
     label: "عمليات الدفع",
     title: "سجل المدفوعات والمعاملات",
@@ -243,14 +267,24 @@ export const SIDEBAR_NAV_ITEMS: SidebarNavItemConfig[] = [
     permission: "payouts",
   },
   {
-    id: "users",
-    label: "المستخدمين",
-    title: "إدارة حسابات المستخدمين",
-    description: "إدارة الحسابات المسجلة بالمنصة، سجل النشاطات، وحالات الحسابات.",
-    to: "/users",
-    Children: CustomersPage,
-    icon: Users,
-    permission: "users",
+    id: "wallets",
+    label: "محافظ العملاء",
+    title: "إدارة محافظ العملاء",
+    description: "استعراض أرصدة المحافظ المتاحة والمعلقة والمسحوبة لكل عميل.",
+    to: "/finance/wallets",
+    Children: WalletsPage,
+    icon: Wallet,
+    permission: "wallets",
+  },
+  {
+    id: "earnings",
+    label: "أرباح العملاء",
+    title: "إدارة أرباح العملاء",
+    description: "متابعة سجل أرباح الطلبات والحجوزات وتواريخ إتاحتها لكل عميل.",
+    to: "/finance/earnings",
+    Children: EarningsPage,
+    icon: TrendingUp,
+    permission: "wallets",
   },
   {
     id: "employees",

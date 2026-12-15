@@ -1,3 +1,6 @@
+import { TrendingUp, Wallet } from "lucide-react";
+import { useNavigate } from "react-router-dom";
+import { Button } from "@/shared/ui/button";
 import { getUserDisplayName, type UserItem } from "../../../types";
 import { UserAvatar } from "../../atoms/UserAvatar";
 import { UserRoleBadge } from "../../atoms/UserRoleBadge";
@@ -12,6 +15,7 @@ type DetailsCustomerProps = {
 };
 
 export function DetailsCustomer({ user }: DetailsCustomerProps) {
+  const navigate = useNavigate();
   const displayName = getUserDisplayName(user);
   const showProfileSection = user.role === "user" || user.profile !== null;
   const showCompanySection = user.role === "company" || user.company !== null;
@@ -59,6 +63,15 @@ export function DetailsCustomer({ user }: DetailsCustomerProps) {
           {showCompanySection && <UserCompanySection company={user.company} />}
           {showAdminSection && <UserAdminSection user={user} />}
         </div>
+      </div>
+
+      <div className="flex flex-wrap items-center justify-end gap-3 border-t border-sidebar/10 dark:border-white/10 pt-4">
+        <Button type="button" variant="outline" onClick={() => navigate(`/finance/wallets?userId=${user.id}`)} className="flex items-center gap-2 cursor-pointer">
+          <Wallet className="size-4 text-primary" /><span>المحافظ</span>
+        </Button>
+        <Button type="button" variant="outline" onClick={() => navigate(`/finance/earnings?userId=${user.id}`)} className="flex items-center gap-2 cursor-pointer">
+          <TrendingUp className="size-4 text-primary" /><span>الأرباح</span>
+        </Button>
       </div>
     </div>
   );
