@@ -6,6 +6,7 @@ import {
   ArrowUpRight,
   Award,
   BarChart3,
+  CalendarCheck,
   ClipboardList,
   Compass,
   CreditCard,
@@ -134,6 +135,12 @@ const ListingSubscriptionsPage = lazy(() =>
   })),
 );
 
+const BookingsPage = lazy(() =>
+  import("@/features/bookings/pages/BookingsPage").then((m) => ({
+    default: m.BookingsPage,
+  })),
+);
+
 export type SidebarNavItemConfig = {
   id: string;
   label: string;
@@ -202,6 +209,16 @@ export const SIDEBAR_NAV_ITEMS: SidebarNavItemConfig[] = [
     Children: ChartersPage,
     icon: Compass,
     permission: "charters",
+  },
+  {
+    id: "bookings",
+    label: "الحجوزات (Bookings)",
+    title: "إدارة الحجوزات",
+    description: "متابعة حجوزات اليخوت والرحلات البحرية وحالات الدفع والتنفيذ.",
+    to: "/bookings",
+    Children: BookingsPage,
+    icon: CalendarCheck,
+    permission: "rentals",
   },
   {
     id: "marketplace-direct",
