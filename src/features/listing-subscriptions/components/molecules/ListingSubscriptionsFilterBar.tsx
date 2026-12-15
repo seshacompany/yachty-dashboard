@@ -17,7 +17,7 @@ export function ListingSubscriptionsFilterBar({ totalCount }: Props) {
   return (
     <div className="w-full flex flex-col gap-4">
       <ManagementHeader
-        title="اشتراكات الإدراج (Listing Subscriptions)"
+        title="اشتراكات الإدراج "
         totalCount={totalCount}
         hasActiveFilters={hasActiveFilters}
         onReset={resetFilters}

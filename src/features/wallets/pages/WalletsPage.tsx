@@ -17,7 +17,7 @@ export function WalletsPage() {
 
   return (
     <div dir="rtl" className="w-full flex flex-col gap-6">
-      <h2 className="text-xl font-bold text-navy dark:text-coastal-white">محافظ العملاء (Wallets)</h2>
+      <h2 className="text-xl font-bold text-navy dark:text-coastal-white">محافظ العملاء </h2>
       <UserIdSearchBar />
       {!userId ? (
         <div className="rounded-2xl border border-sidebar/15 dark:border-white/10 bg-card p-10 text-center text-sm text-muted-foreground">

@@ -14,7 +14,7 @@ export function ChartersFilterBar({ totalCount }: ChartersFilterBarProps) {
   return (
     <div className="w-full flex flex-col gap-4">
       <ManagementHeader
-        title="الرحلات البحرية (Charters)"
+        title="الرحلات البحرية "
         totalCount={totalCount}
         hasActiveFilters={hasActiveFilters}
         onReset={resetFilters}

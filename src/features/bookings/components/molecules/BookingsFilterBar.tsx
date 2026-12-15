@@ -14,7 +14,7 @@ export function BookingsFilterBar({ totalCount }: { totalCount?: number }) {
 
   return (
     <div className="w-full flex flex-col gap-4">
-      <ManagementHeader title="الحجوزات (Bookings)" totalCount={totalCount} hasActiveFilters={hasActiveFilters} onReset={resetFilters} />
+      <ManagementHeader title="الحجوزات " totalCount={totalCount} hasActiveFilters={hasActiveFilters} onReset={resetFilters} />
       <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3">
         <FilterSelect value={searchParams.get("status") || "all"} placeholder="الحالة" allLabel="الكل (الحالة)" options={BOOKING_STATUS_OPTIONS} onValueChange={(v) => setFilterParam("status", v)} />
         <FilterSelect value={searchParams.get("listing_type") || "all"} placeholder="النوع" allLabel="الكل (النوع)" options={BOOKING_LISTING_TYPE_OPTIONS} onValueChange={(v) => setFilterParam("listing_type", v)} />

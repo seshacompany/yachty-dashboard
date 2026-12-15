@@ -17,7 +17,7 @@ export function WithdrawalRequestsFilterBar({ totalCount }: Props) {
   return (
     <div className="w-full flex flex-col gap-4">
       <ManagementHeader
-        title="طلبات السحب (Withdrawal Requests)"
+        title="طلبات السحب "
         totalCount={totalCount}
         hasActiveFilters={hasActiveFilters}
         onReset={resetFilters}

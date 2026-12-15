@@ -17,7 +17,7 @@ export function PayoutDestinationsFilterBar({ totalCount }: Props) {
   return (
     <div className="w-full flex flex-col gap-4">
       <ManagementHeader
-        title="وسائل السحب (Payout Destinations)"
+        title="وسائل السحب "
         totalCount={totalCount}
         hasActiveFilters={hasActiveFilters}
         onReset={resetFilters}

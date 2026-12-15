@@ -203,7 +203,7 @@ export const SIDEBAR_NAV_ITEMS: SidebarNavItemConfig[] = [
   {
     id: "charters",
     label: "الرحلات البحرية",
-    title: "إدارة الرحلات البحرية (Charters)",
+    title: "إدارة الرحلات البحرية ",
     description: "مراجعة واعتماد رحلات اليخوت متعددة الأيام، مسارات الإبحار، الطاقم، والأسعار اليومية.",
     to: "/yachts/charters",
     Children: ChartersPage,
@@ -212,7 +212,7 @@ export const SIDEBAR_NAV_ITEMS: SidebarNavItemConfig[] = [
   },
   {
     id: "bookings",
-    label: "الحجوزات (Bookings)",
+    label: "الحجوزات ",
     title: "إدارة الحجوزات",
     description: "متابعة حجوزات اليخوت والرحلات البحرية وحالات الدفع والتنفيذ.",
     to: "/bookings",

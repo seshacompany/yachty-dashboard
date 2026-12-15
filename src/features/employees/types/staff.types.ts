@@ -26,14 +26,14 @@ export const STAFF_PERMISSION_LABELS: Record<StaffPermission, string> = {
   notifications: "الإشعارات",
   boat_sales: "اليخوت (البيع)",
   rentals: "اليخوت (الإيجار)",
-  charters: "الرحلات البحرية (Charters)",
+  charters: "الرحلات البحرية ",
   marketplace: "المتجر المباشر (Marketplace)",
   platform_fees: "النسب والعمولات",
   payments: "عمليات الدفع",
   listing_subscriptions: "اشتراكات الإدراج",
   wallets: "المحافظ المالية",
   withdrawals: "طلبات السحب",
-  payouts: "التحويلات المالية (Payouts)",
+  payouts: "التحويلات المالية ",
   orders: "الطلبات",
 };
 
