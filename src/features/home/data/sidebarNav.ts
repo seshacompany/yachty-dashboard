@@ -107,6 +107,12 @@ const PayoutsPage = lazy(() =>
   })),
 );
 
+const PlatformFeesPage = lazy(() =>
+  import("@/features/platform-fees/pages/PlatformFeesPage").then((m) => ({
+    default: m.PlatformFeesPage,
+  })),
+);
+
 export type SidebarNavItemConfig = {
   id: string;
   label: string;
@@ -127,7 +133,7 @@ export const PERMISSION_ROUTES: Record<StaffPermission, string> = {
   rentals: "/yachts/rental",
   charters: "/yachts/charters",
   marketplace: "/marketplace/direct",
-  platform_fees: "/finance/commissions",
+  platform_fees: "/finance/platform-fees",
   payments: "/finance/transactions",
   listing_subscriptions: "/finance/subscriptions",
   wallets: "/finance/wallets",
@@ -327,10 +333,11 @@ export const SIDEBAR_NAV_ITEMS: SidebarNavItemConfig[] = [
   },
   {
     id: "commission-fees",
-    label: "النسب والعمولات",
-    title: "إعدادات نسب المعاملات المالية",
+    label: "الرسوم والعمولات",
+    title: "إعدادات الرسوم والعمولات",
     description: "التحكم في تحديد وتعديل نسب العمولات ورسوم العمليات على حجوزات التأجير والمبيعات.",
-    to: "/finance/commissions",
+    to: "/finance/platform-fees",
+    Children: PlatformFeesPage,
     icon: Percent,
     permission: "platform_fees",
   },
