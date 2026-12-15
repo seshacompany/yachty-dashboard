@@ -16,6 +16,7 @@ import {
   MessageCircleCheck,
   MessageSquare,
   Percent,
+  Repeat,
   ShieldCheck,
   Ship,
   ShoppingBag,
@@ -127,6 +128,12 @@ const EarningsPage = lazy(() =>
   })),
 );
 
+const ListingSubscriptionsPage = lazy(() =>
+  import("@/features/listing-subscriptions/pages/ListingSubscriptionsPage").then((m) => ({
+    default: m.ListingSubscriptionsPage,
+  })),
+);
+
 export type SidebarNavItemConfig = {
   id: string;
   label: string;
@@ -149,7 +156,7 @@ export const PERMISSION_ROUTES: Record<StaffPermission, string> = {
   marketplace: "/marketplace/direct",
   platform_fees: "/finance/platform-fees",
   payments: "/finance/transactions",
-  listing_subscriptions: "/finance/subscriptions",
+  listing_subscriptions: "/finance/listing-subscriptions",
   wallets: "/finance/wallets",
   withdrawals: "/finance/withdrawal-requests",
   payouts: "/finance/payouts",
@@ -265,6 +272,16 @@ export const SIDEBAR_NAV_ITEMS: SidebarNavItemConfig[] = [
     Children: PayoutsPage,
     icon: ArrowUpRight,
     permission: "payouts",
+  },
+  {
+    id: "listing-subscriptions",
+    label: "اشتراكات الإدراج",
+    title: "إدارة اشتراكات الإدراج",
+    description: "متابعة اشتراكات إدراج اليخوت والمنتجات الشهرية وحالات السداد.",
+    to: "/finance/listing-subscriptions",
+    Children: ListingSubscriptionsPage,
+    icon: Repeat,
+    permission: "listing_subscriptions",
   },
   {
     id: "wallets",
