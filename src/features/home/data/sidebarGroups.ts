@@ -8,7 +8,7 @@ export const SIDEBAR_NAV_GROUPS: SidebarNavGroupConfig[] = [
   {
     id: "yachts-trips",
     label: "اليخوت والرحلات",
-    itemIds: ["rental-yachts", "sales-yachts", "charters", "bookings"],
+    itemIds: ["rental-yachts", "sales-yachts", "charters", "bookings", "cancellations"],
   },
   {
     id: "marketplace-orders",

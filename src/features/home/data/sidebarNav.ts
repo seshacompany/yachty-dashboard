@@ -5,6 +5,7 @@ import {
   ArrowDownToLine,
   ArrowUpRight,
   Award,
+  Ban,
   BarChart3,
   CalendarCheck,
   ClipboardList,
@@ -141,6 +142,12 @@ const BookingsPage = lazy(() =>
   })),
 );
 
+const CancellationsPage = lazy(() =>
+  import("@/features/cancellations/pages/CancellationsPage").then((m) => ({
+    default: m.CancellationsPage,
+  })),
+);
+
 export type SidebarNavItemConfig = {
   id: string;
   label: string;
@@ -218,6 +225,16 @@ export const SIDEBAR_NAV_ITEMS: SidebarNavItemConfig[] = [
     to: "/bookings",
     Children: BookingsPage,
     icon: CalendarCheck,
+    permission: "rentals",
+  },
+  {
+    id: "cancellations",
+    label: "طلبات الإلغاء",
+    title: "إدارة طلبات الإلغاء",
+    description: "استعراض طلبات إلغاء الحجوزات، رسوم الإلغاء، ومبالغ الاسترداد.",
+    to: "/bookings/cancellations",
+    Children: CancellationsPage,
+    icon: Ban,
     permission: "rentals",
   },
   {
