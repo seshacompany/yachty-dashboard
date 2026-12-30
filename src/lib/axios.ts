@@ -16,18 +16,18 @@ import type { RefreshResponse } from "@/types/auth";
 
 const stripTrailingSlash = (url: string) => url.replace(/\/+$/, "");
 
-const BASE_URL = stripTrailingSlash(
-  import.meta.env.VITE_API_BASE_URL ||
-    import.meta.env.VITE_API_URL ||
-    "",
+const SECOND_URL = stripTrailingSlash(
+  import.meta.env.VITE_API_SECOND_URL ||
+  import.meta.env.VITE_API_URL ||
+  "",
 );
 
-export const SECOND_API_BASE_URL = stripTrailingSlash(
-  import.meta.env.VITE_API_SECOND_URL || BASE_URL,
+export const SECOND_API_SECOND_URL = stripTrailingSlash(
+  import.meta.env.VITE_API_SECOND_URL || SECOND_URL,
 );
 
 export const Axios: AxiosInstance = axios.create({
-  baseURL: BASE_URL,
+  baseURL: SECOND_URL,
   headers: {
     Accept: "application/json",
     "Content-Type": "application/json",
@@ -123,7 +123,7 @@ Axios.interceptors.response.use(
 
     try {
       const response = await axios.post<RefreshResponse>(
-        `${BASE_URL}/auth/refresh`,
+        `${SECOND_URL}/auth/refresh`,
         { refresh_token: refreshToken },
         {
           headers: {
@@ -194,9 +194,9 @@ export function getApiErrorMessage(
 type ApiErrorPayload = {
   message?: string | string[];
   errors?:
-    | Record<string, string | string[]>
-    | string[]
-    | { message?: string }[];
+  | Record<string, string | string[]>
+  | string[]
+  | { message?: string }[];
 };
 
 export function getApiErrorMessages(
