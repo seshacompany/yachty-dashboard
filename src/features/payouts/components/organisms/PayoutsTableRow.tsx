@@ -1,4 +1,3 @@
-import { RefreshCw } from "lucide-react";
 import { formatDateToDDMMYYYY } from "@/lib/formatDate";
 import { cn } from "@/lib/utils";
 import { Checkbox } from "@/ui/checkbox";
@@ -10,10 +9,9 @@ type Props = {
   selected: string[];
   setSelected: React.Dispatch<React.SetStateAction<string[]>>;
   onRowClick: (payout: Payout) => void;
-  onOpenReconcile: (payout: Payout) => void;
 };
 
-export function PayoutsTableRow({ payout, selected, setSelected, onRowClick, onOpenReconcile }: Props) {
+export function PayoutsTableRow({ payout, selected, setSelected, onRowClick }: Props) {
   const isSelected = selected.includes(payout.id);
   const displayDate = payout.processed_at || payout.created_at;
 
@@ -38,11 +36,6 @@ export function PayoutsTableRow({ payout, selected, setSelected, onRowClick, onO
       <td className="p-3 py-5 text-center">
         <span className="block text-xs font-medium text-sidebar/80 dark:text-white/80 whitespace-nowrap">{displayDate ? formatDateToDDMMYYYY(displayDate) : "—"}</span>
         <span className="text-[10px] text-muted-foreground">{payout.processed_at ? "تاريخ المعالجة" : "تاريخ الإنشاء"}</span>
-      </td>
-      <td className="p-3 py-5 text-center" onClick={(e) => e.stopPropagation()}>
-        <button type="button" onClick={(e) => { e.stopPropagation(); onOpenReconcile(payout); }} className="inline-flex items-center gap-1.5 rounded-lg px-2.5 py-1.5 text-xs font-medium transition-all cursor-pointer bg-sky-500/15 text-sky-700 dark:text-sky-300 hover:bg-sky-600 hover:text-white whitespace-nowrap">
-          <RefreshCw className="size-3.5" /><span>تسوية / تحديث الحالة</span>
-        </button>
       </td>
     </tr>
   );

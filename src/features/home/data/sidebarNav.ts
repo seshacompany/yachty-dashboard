@@ -188,6 +188,11 @@ export const PERMISSION_ROUTES: Record<StaffPermission, string> = {
   withdrawals: "/finance/withdrawal-requests",
   payouts: "/finance/payouts",
   orders: "/orders",
+  bookings: "/bookings",
+  refunds: "/finance/refunds",
+  cancellations: "/bookings/cancellations",
+  security_deposits: "/finance/security-deposits",
+  deposit_disputes: "/finance/deposit-disputes",
 };
 
 export const SIDEBAR_NAV_ITEMS: SidebarNavItemConfig[] = [
@@ -238,7 +243,7 @@ export const SIDEBAR_NAV_ITEMS: SidebarNavItemConfig[] = [
     to: "/bookings",
     Children: BookingsPage,
     icon: CalendarCheck,
-    permission: "rentals",
+    permission: "bookings",
   },
   {
     id: "cancellations",
@@ -248,7 +253,7 @@ export const SIDEBAR_NAV_ITEMS: SidebarNavItemConfig[] = [
     to: "/bookings/cancellations",
     Children: CancellationsPage,
     icon: Ban,
-    permission: "rentals",
+    permission: "cancellations",
   },
   {
     id: "refunds",
@@ -258,7 +263,7 @@ export const SIDEBAR_NAV_ITEMS: SidebarNavItemConfig[] = [
     to: "/finance/refunds",
     Children: RefundsPage,
     icon: RotateCcw,
-    permission: "payments",
+    permission: "refunds",
   },
   {
     id: "security-deposits",
@@ -268,7 +273,7 @@ export const SIDEBAR_NAV_ITEMS: SidebarNavItemConfig[] = [
     to: "/finance/security-deposits",
     Children: SecurityDepositsPage,
     icon: Shield,
-    permission: "payments",
+    permission: "security_deposits",
   },
   {
     id: "deposit-disputes",
@@ -278,7 +283,7 @@ export const SIDEBAR_NAV_ITEMS: SidebarNavItemConfig[] = [
     to: "/finance/deposit-disputes",
     Children: DepositDisputesPage,
     icon: Scale,
-    permission: "payments",
+    permission: "deposit_disputes",
   },
   {
     id: "marketplace-direct",

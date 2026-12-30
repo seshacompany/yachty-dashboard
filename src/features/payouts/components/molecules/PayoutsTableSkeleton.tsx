@@ -46,9 +46,6 @@ export function PayoutsTableSkeleton({ rows = 8 }: PayoutsTableSkeletonProps) {
               <TableCell className="p-3 py-5 text-center">
                 <Skeleton className="h-3.5 w-20 mx-auto" />
               </TableCell>
-              <TableCell className="p-3 py-5 text-center">
-                <Skeleton className="h-7 w-28 rounded-lg mx-auto" />
-              </TableCell>
             </TableRow>
           ))}
         </TableBody>

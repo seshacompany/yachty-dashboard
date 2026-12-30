@@ -11,7 +11,6 @@ export const PAYOUTS_TABLE_HEADERS: TableHeader[] = [
   { key: "provider", label: "بوابة الدفع" },
   { key: "status", label: "الحالة" },
   { key: "date", label: "تاريخ المعالجة" },
-  { key: "actions", label: "الإجراءات" },
 ];
 
 export const PAYOUT_STATUS_CONFIG: Record<
