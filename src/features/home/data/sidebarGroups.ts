@@ -21,6 +21,7 @@ export const SIDEBAR_NAV_GROUPS: SidebarNavGroupConfig[] = [
     itemIds: [
       "payment-transactions",
       "refunds",
+      "security-deposits",
       "payout-destinations",
       "withdrawal-requests",
       "payouts",

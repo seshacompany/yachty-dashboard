@@ -20,6 +20,7 @@ import {
   Percent,
   Repeat,
   RotateCcw,
+  Shield,
   ShieldCheck,
   Ship,
   ShoppingBag,
@@ -80,6 +81,10 @@ const OrdersPage = lazy(() =>
 );
 
 const RefundsPage = lazy(() => import("@/features/refunds/pages/RefundsPage"));
+
+const SecurityDepositsPage = lazy(
+  () => import("@/features/security-deposits/pages/SecurityDepositsPage"),
+);
 
 const PaymentsPage = lazy(() =>
   import("@/features/payments/pages/PaymentsPage").then((m) => ({
@@ -248,6 +253,16 @@ export const SIDEBAR_NAV_ITEMS: SidebarNavItemConfig[] = [
     to: "/finance/refunds",
     Children: RefundsPage,
     icon: RotateCcw,
+    permission: "payments",
+  },
+  {
+    id: "security-deposits",
+    label: "مبالغ التأمين",
+    title: "إدارة مبالغ التأمين (Security Deposits)",
+    description: "استعراض مبالغ التأمين المحتجزة والمستردة والمتنازع عليها والمرتبطة بالحجوزات.",
+    to: "/finance/security-deposits",
+    Children: SecurityDepositsPage,
+    icon: Shield,
     permission: "payments",
   },
   {
