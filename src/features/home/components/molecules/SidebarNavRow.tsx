@@ -10,7 +10,7 @@ type SidebarNavRowProps = {
 
 export function SidebarNavRow({ item }: SidebarNavRowProps) {
   const { icon: Icon, label, to } = item;
-  const match = useMatch({ path: to, end: to === "/" });
+  const match = useMatch({ path: to, end: true });
   const isActive = Boolean(match);
 
   return (

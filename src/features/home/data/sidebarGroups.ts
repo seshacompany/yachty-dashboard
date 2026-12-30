@@ -20,6 +20,7 @@ export const SIDEBAR_NAV_GROUPS: SidebarNavGroupConfig[] = [
     label: "المعاملات المالية",
     itemIds: [
       "payment-transactions",
+      "refunds",
       "payout-destinations",
       "withdrawal-requests",
       "payouts",

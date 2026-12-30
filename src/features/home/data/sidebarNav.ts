@@ -19,6 +19,7 @@ import {
   MessageSquare,
   Percent,
   Repeat,
+  RotateCcw,
   ShieldCheck,
   Ship,
   ShoppingBag,
@@ -77,6 +78,8 @@ const OrdersPage = lazy(() =>
     default: m.OrdersPage,
   })),
 );
+
+const RefundsPage = lazy(() => import("@/features/refunds/pages/RefundsPage"));
 
 const PaymentsPage = lazy(() =>
   import("@/features/payments/pages/PaymentsPage").then((m) => ({
@@ -236,6 +239,16 @@ export const SIDEBAR_NAV_ITEMS: SidebarNavItemConfig[] = [
     Children: CancellationsPage,
     icon: Ban,
     permission: "rentals",
+  },
+  {
+    id: "refunds",
+    label: "المبالغ المستردة",
+    title: "إدارة المبالغ المستردة (Refunds)",
+    description: "استعراض عمليات الاسترداد المالي للحجوزات والطلبات والتأمينات وحالات تنفيذها.",
+    to: "/finance/refunds",
+    Children: RefundsPage,
+    icon: RotateCcw,
+    permission: "payments",
   },
   {
     id: "marketplace-direct",
