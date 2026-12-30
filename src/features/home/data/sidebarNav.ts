@@ -20,6 +20,7 @@ import {
   Percent,
   Repeat,
   RotateCcw,
+  Scale,
   Shield,
   ShieldCheck,
   Ship,
@@ -84,6 +85,10 @@ const RefundsPage = lazy(() => import("@/features/refunds/pages/RefundsPage"));
 
 const SecurityDepositsPage = lazy(
   () => import("@/features/security-deposits/pages/SecurityDepositsPage"),
+);
+
+const DepositDisputesPage = lazy(
+  () => import("@/features/deposit-disputes/pages/DepositDisputesPage"),
 );
 
 const PaymentsPage = lazy(() =>
@@ -263,6 +268,16 @@ export const SIDEBAR_NAV_ITEMS: SidebarNavItemConfig[] = [
     to: "/finance/security-deposits",
     Children: SecurityDepositsPage,
     icon: Shield,
+    permission: "payments",
+  },
+  {
+    id: "deposit-disputes",
+    label: "نزاعات التأمين",
+    title: "إدارة نزاعات مبالغ التأمين (Deposit Disputes)",
+    description: "مراجعة نزاعات مبالغ التأمين والمرفقات واتخاذ القرار النهائي بشأن الاسترداد أو المصادرة.",
+    to: "/finance/deposit-disputes",
+    Children: DepositDisputesPage,
+    icon: Scale,
     permission: "payments",
   },
   {
